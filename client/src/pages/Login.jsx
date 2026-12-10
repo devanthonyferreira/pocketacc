@@ -1,21 +1,63 @@
+import Input from "../components/Input"
+
 const Login = () => {
     return (
-        <div>
-            <h1>Acesse sua conta</h1>
+        <div className="min-h-dvh flex flex-col justify-center px-6 py-10">
 
-            <form>
-                <label htmlFor="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="Digite seu email" required />
+            <div className="mx-auto w-full max-w-sm">
 
-                <label htmlFor="password">Senha <a href="/forgot-password">Esqueceu sua senha?</a></label>
-                <input type="password" id="password" name="password" placeholder="Digite sua senha" required />
+                <h1 className="text-2xl font-semibold font-display tracking-tight">Acesse sua conta</h1>
 
-                <button type="submit">Entrar</button>
-            </form>
+                <form className="mt-8 flex flex-col gap-5">
 
-            <p>Ainda não tem conta? <a href="/register">Crie uma</a></p>
+                    <div className="flex flex-col gap-2">
+                        <label htmlFor="email" className="text-sm font-medium text-text">
+                            Email
+                        </label>
+                        <Input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Digite seu email"
+                            autoComplete="email"
+                            required
+                        />
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                        <div className="flex items-center justify-between text-sm">
+                            <label htmlFor="password" className="font-medium text-text">
+                                Senha
+                            </label>
+                            <a href="/forgot-password" className="text-muted hover:text-text hover:underline">
+                                Esqueceu sua senha?
+                            </a>
+                        </div>
+
+                        <Input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Digite sua senha"
+                            autoComplete="current-password"
+                            required
+                        />
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        className="mt-2 w-full rounded-full bg-primary text-on-primary py-3 text-sm font-medium transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                    >
+                        Entrar
+                    </button>
+                </form>
+
+                <div className="mt-8 text-center text-xs text-muted">
+                    <p>Ainda não tem conta? <a href="/register" className="font-medium text-primary underline underline-offset-4 hover:text-text">Crie uma</a></p>
+                </div>
+            </div>
         </div >
     )
 }
-
 export default Login
