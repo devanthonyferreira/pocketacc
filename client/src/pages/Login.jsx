@@ -1,6 +1,7 @@
 import { Link } from "react-router"
 import Input from "../components/Input"
 import Logo from "../components/Logo"
+import Button from "../components/Button"
 
 const Login = () => {
     return (
@@ -49,12 +50,9 @@ const Login = () => {
 
                     </div>
 
-                    <button
-                        type="submit"
-                        className="mt-2 w-full rounded-full bg-primary text-on-primary py-3 text-sm font-medium transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-                    >
+                    <Button type="submit" className="mt-2">
                         Entrar
-                    </button>
+                    </Button>
                 </form>
 
                 <div className="mt-8 text-center text-sm text-muted">
