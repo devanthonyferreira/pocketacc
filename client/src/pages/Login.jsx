@@ -1,3 +1,4 @@
+import { Link } from "react-router"
 import Input from "../components/Input"
 
 const Login = () => {
@@ -29,9 +30,9 @@ const Login = () => {
                             <label htmlFor="password" className="font-medium text-text">
                                 Senha
                             </label>
-                            <a href="/forgot-password" className="text-muted hover:text-text hover:underline">
+                            <Link to="/forgot-password" className="text-muted hover:text-text hover:underline">
                                 Esqueceu sua senha?
-                            </a>
+                            </Link>
                         </div>
 
                         <Input
@@ -54,10 +55,11 @@ const Login = () => {
                 </form>
 
                 <div className="mt-8 text-center text-xs text-muted">
-                    <p>Ainda não tem conta? <a href="/register" className="font-medium text-primary underline underline-offset-4 hover:text-text">Crie uma</a></p>
+                    <p>Ainda não tem conta? <Link to="/register" className="font-medium text-primary underline underline-offset-4 hover:text-text">Crie uma</Link></p>
                 </div>
             </div>
-        </div >
+        </div>
     )
 }
+
 export default Login
