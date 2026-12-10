@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+@theme {
+  --color-bg: #16121F;
+  --color-surface: #221B30;
+  --color-input: #2D2440;
+  --color-border: #453960;
+  --color-text: #FAF8FF;
+  --color-muted: #B3A9C9;
+  --color-primary: #9D7BFF;
+  --color-on-primary: #120E1A;
+  --color-accent: #D4F25C;
+  --color-positive: #6EE0A8;
+  --color-negative: #FF8F8F;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+body {
+  @apply bg-bg text-text font-sans;
+}
