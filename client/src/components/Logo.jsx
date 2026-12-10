@@ -1,6 +1,9 @@
 const Logo = ({ size = 32, showName = true, className = "" }) => {
     return (
-        <div className={`flex items-center gap-2 ${className}`}>
+        <div className={`flex items-center gap-2 ${className}`}
+            role={showName ? undefined : "img"}
+            aria-label={showName ? undefined : "PocketAcc"}
+        >
             <svg
                 width={size}
                 height={size}

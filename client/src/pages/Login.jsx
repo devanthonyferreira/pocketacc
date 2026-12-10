@@ -6,11 +6,11 @@ const Login = () => {
     return (
         <div className="min-h-dvh flex flex-col justify-center px-6 py-10">
 
-            <div className="mx-auto w-full max-w-sm">
+            <div className="mx-auto w-full max-w-sm md:max-w-md md:rounded-3xl md:border md:border-border md:bg-surface md:p-10">
 
                 <Logo className="mb-10" />
 
-                <h1 className="text-2xl font-semibold font-display tracking-tight">Acesse sua conta</h1>
+                <h1 className="text-2xl font-semibold font-display tracking-tight md:text-3xl">Acesse sua conta</h1>
 
                 <form className="mt-8 flex flex-col gap-5">
 
