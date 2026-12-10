@@ -33,7 +33,7 @@ const Login = () => {
                             <label htmlFor="password" className="font-medium text-text">
                                 Senha
                             </label>
-                            <Link to="/forgot-password" className="text-muted hover:text-text hover:underline">
+                            <Link to="/forgot-password" className="text-muted hover:text-text hover:underline py-2 -my-2">
                                 Esqueceu sua senha?
                             </Link>
                         </div>
@@ -57,8 +57,8 @@ const Login = () => {
                     </button>
                 </form>
 
-                <div className="mt-8 text-center text-xs text-muted">
-                    <p>Ainda não tem conta? <Link to="/register" className="font-medium text-primary underline underline-offset-4 hover:text-text">Crie uma</Link></p>
+                <div className="mt-8 text-center text-sm text-muted">
+                    <p>Ainda não tem conta? <Link to="/register" className="py-2 font-medium text-primary underline underline-offset-4 hover:text-text">Crie uma</Link></p>
                 </div>
             </div>
         </div>
