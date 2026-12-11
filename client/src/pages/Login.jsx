@@ -23,7 +23,7 @@ const Login = () => {
                             type="email"
                             id="email"
                             name="email"
-                            placeholder="Digite seu email"
+                            placeholder="Seu email"
                             autoComplete="email"
                             required
                         />
@@ -43,7 +43,7 @@ const Login = () => {
                             type="password"
                             id="password"
                             name="password"
-                            placeholder="Digite sua senha"
+                            placeholder="Sua senha"
                             autoComplete="current-password"
                             required
                         />
