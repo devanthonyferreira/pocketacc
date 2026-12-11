@@ -1,7 +1,7 @@
 import { Link } from "react-router"
-import Input from "../components/Input"
 import Logo from "../components/Logo"
 import Button from "../components/Button"
+import FormField from "../components/FormField"
 
 const Register = () => {
     return (
@@ -17,74 +17,56 @@ const Register = () => {
 
                     <div className="grid gap-5 sm:grid-cols-2">
 
-                        <div className="flex flex-col gap-2">
-                            <label htmlFor="firstName" className="text-sm font-medium text-text">
-                                Nome
-                            </label>
-                            <Input
-                                type="text"
-                                id="firstName"
-                                name="firstName"
-                                placeholder="Seu nome"
-                                autoComplete="given-name"
-                                required
-                            />
-                        </div>
-
-                        <div className="flex flex-col gap-2">
-                            <label htmlFor="lastName" className="text-sm font-medium text-text">
-                                Sobrenome
-                            </label>
-                            <Input
-                                type="text"
-                                id="lastName"
-                                name="lastName"
-                                placeholder="Seu sobrenome"
-                                autoComplete="family-name"
-                                required
-                            />
-                        </div>
-                    </div>
-
-                    <div className="flex flex-col gap-2">
-                        <label htmlFor="email" className="text-sm font-medium text-text">
-                            Email
-                        </label>
-                        <Input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Seu email"
-                            autoComplete="email"
+                        <FormField
+                            label="Nome"
+                            id="firstName"
+                            type="text"
+                            placeholder="Seu nome"
+                            autoComplete="given-name"
                             required
                         />
-                    </div>
 
-                    <div className="flex flex-col gap-2">
-                        <label htmlFor="password" className="font-medium text-text text-sm">
-                            Senha
-                        </label>
-
-                        <Input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Sua senha"
-                            autoComplete="new-password"
+                        <FormField
+                            label="Sobrenome"
+                            id="lastName"
+                            type="text"
+                            placeholder="Seu sobrenome"
+                            autoComplete="family-name"
                             required
                         />
 
                     </div>
+
+                    <FormField
+                        label="Email"
+                        id="email"
+                        type="email"
+                        placeholder="Seu email"
+                        autoComplete="email"
+                        required
+                    />
+
+                    <FormField
+                        label="Senha"
+                        id="password"
+                        type="password"
+                        placeholder="Sua senha"
+                        autoComplete="new-password"
+                        required
+                    />
 
                     <Button type="submit" className="mt-2">
                         Criar conta
                     </Button>
+
                 </form>
 
                 <div className="mt-8 text-center text-sm text-muted">
                     <p>Já tem uma conta? <Link to="/login" className="py-2 font-medium text-primary underline underline-offset-4 hover:text-text">Faça login</Link></p>
                 </div>
+
             </div>
+
         </div>
     )
 }

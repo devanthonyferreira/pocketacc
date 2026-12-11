@@ -1,7 +1,7 @@
 import { Link } from "react-router"
-import Input from "../components/Input"
 import Logo from "../components/Logo"
 import Button from "../components/Button"
+import FormField from "../components/FormField"
 
 const Login = () => {
     return (
@@ -15,50 +15,41 @@ const Login = () => {
 
                 <form className="mt-8 flex flex-col gap-5">
 
-                    <div className="flex flex-col gap-2">
-                        <label htmlFor="email" className="text-sm font-medium text-text">
-                            Email
-                        </label>
-                        <Input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Seu email"
-                            autoComplete="email"
-                            required
-                        />
-                    </div>
+                    <FormField
+                        label="Email"
+                        id="email"
+                        type="email"
+                        placeholder="Seu email"
+                        autoComplete="email"
+                        required
+                    />
 
-                    <div className="flex flex-col gap-2">
-                        <div className="flex items-center justify-between text-sm">
-                            <label htmlFor="password" className="font-medium text-text">
-                                Senha
-                            </label>
+                    <FormField
+                        label="Senha"
+                        id="password"
+                        type="password"
+                        placeholder="Sua senha"
+                        autoComplete="current-password"
+                        required
+                        action={
                             <Link to="/forgot-password" className="text-muted hover:text-text hover:underline py-2 -my-2">
                                 Esqueceu sua senha?
                             </Link>
-                        </div>
-
-                        <Input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Sua senha"
-                            autoComplete="current-password"
-                            required
-                        />
-
-                    </div>
+                        }
+                    />
 
                     <Button type="submit" className="mt-2">
                         Entrar
                     </Button>
+
                 </form>
 
                 <div className="mt-8 text-center text-sm text-muted">
                     <p>Ainda não tem conta? <Link to="/register" className="py-2 font-medium text-primary underline underline-offset-4 hover:text-text">Crie uma</Link></p>
                 </div>
+
             </div>
+
         </div>
     )
 }
