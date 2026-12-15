@@ -7,6 +7,7 @@ import FormField from "../components/FormField"
 const ForgotPassword = () => {
 
     const [step, setStep] = useState(1)
+    const [email, setEmail] = useState("")
 
     const handleSubmit = (e) => {
         e.preventDefault()
@@ -34,6 +35,8 @@ const ForgotPassword = () => {
                                 placeholder="Seu email"
                                 autoComplete="email"
                                 required
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
                             />
 
                             <Button type="submit" className="mt-2">
@@ -47,7 +50,7 @@ const ForgotPassword = () => {
                     <>
                         <h1 className="text-2xl font-semibold font-display tracking-tight md:text-3xl">Acabamos de enviar um código para seu e-mail</h1>
                         <p className="mt-2 text-sm text-muted">
-                            Insira no campo abaixo o código de verificação de 6 dígitos enviado para seu email.
+                            Insira no campo abaixo o código de verificação de 6 dígitos enviado para {email}.
                         </p>
 
                         <form className="mt-8 flex flex-col gap-5" onSubmit={handleSubmit}>
