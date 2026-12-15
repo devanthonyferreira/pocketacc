@@ -8,6 +8,8 @@ const ForgotPassword = () => {
 
     const [step, setStep] = useState(1)
     const [email, setEmail] = useState("")
+    const [newPassword, setNewPassword] = useState("")
+    const [confirmNewPassword, setConfirmNewPassword] = useState("")
 
     const handleSubmit = (e) => {
         e.preventDefault()
@@ -67,6 +69,44 @@ const ForgotPassword = () => {
 
                             <Button type="submit" className="mt-2">
                                 Verificar Código
+                            </Button>
+                        </form>
+                    </>
+                )}
+
+                {step === 3 && (
+                    <>
+                        <h1 className="text-2xl font-semibold font-display tracking-tight md:text-3xl">Criar nova senha</h1>
+                        <p className="mt-2 text-sm text-muted">
+                            Sua senha deve ter pelo menos 8 caracteres.
+
+                        </p>
+
+                        <form className="mt-8 flex flex-col gap-5" onSubmit={handleSubmit}>
+                            <FormField
+                                label="Senha"
+                                id="newPassword"
+                                type="password"
+                                placeholder="Sua nova senha"
+                                autoComplete="new-password"
+                                required
+                                value={newPassword}
+                                onChange={(e) => setNewPassword(e.target.value)}
+                            />
+
+                            <FormField
+                                label="Confirmar Senha"
+                                id="confirmNewPassword"
+                                type="password"
+                                placeholder="Confirme sua nova senha"
+                                autoComplete="new-password"
+                                required
+                                value={confirmNewPassword}
+                                onChange={(e) => setConfirmNewPassword(e.target.value)}
+                            />
+
+                            <Button type="submit" className="mt-2">
+                                Redefinir Senha
                             </Button>
                         </form>
                     </>
