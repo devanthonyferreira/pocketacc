@@ -53,6 +53,8 @@ const ForgotPassword = () => {
                             Insira no campo abaixo o código de verificação de 6 dígitos enviado para {email}.
                         </p>
 
+                        <button className="py-2 font-medium text-primary hover:text-text text-sm" type="button" onClick={() => setStep(1)}>Trocar email</button>
+
                         <form className="mt-8 flex flex-col gap-5" onSubmit={handleSubmit}>
                             <FormField
                                 label="Código de Verificação"
