@@ -1,10 +1,17 @@
 import { Link } from "react-router"
+import { useState } from "react"
 import Logo from "../components/Logo"
 import Button from "../components/Button"
 import FormField from "../components/FormField"
 
 const ForgotPassword = () => {
 
+    const [step, setStep] = useState(1)
+
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        setStep(step + 1)
+    }
 
     return (
         <div className="min-h-dvh flex flex-col justify-center px-6 py-10">
@@ -12,29 +19,57 @@ const ForgotPassword = () => {
 
                 <Logo className="mb-10" />
 
-                <h1 className="text-2xl font-semibold font-display tracking-tight md:text-3xl">Recuperar senha</h1>
-                <p className="mt-2 text-sm text-muted">
-                    Informe seu email e enviaremos um código de 6 dígitos para você criar uma nova senha.
-                </p>
+                {step === 1 && (
+                    <>
+                        <h1 className="text-2xl font-semibold font-display tracking-tight md:text-3xl">Redefinição de senha</h1>
+                        <p className="mt-2 text-sm text-muted">
+                            Informe seu email para receber um código de verificação e redefinir sua senha.
+                        </p>
 
-                <form className="mt-8 flex flex-col gap-5">
-                    <FormField
-                        label="Email"
-                        id="email"
-                        type="email"
-                        placeholder="Seu email"
-                        autoComplete="email"
-                        required
-                    />
+                        <form className="mt-8 flex flex-col gap-5" onSubmit={handleSubmit}>
+                            <FormField
+                                label="Email"
+                                id="email"
+                                type="email"
+                                placeholder="Seu email"
+                                autoComplete="email"
+                                required
+                            />
 
-                    <Button type="submit" className="mt-2">
-                        Receber Código
-                    </Button>
-                </form>
+                            <Button type="submit" className="mt-2">
+                                Receber Código
+                            </Button>
+                        </form>
+                    </>
+                )}
+
+                {step === 2 && (
+                    <>
+                        <h1 className="text-2xl font-semibold font-display tracking-tight md:text-3xl">Acabamos de enviar um código para seu e-mail</h1>
+                        <p className="mt-2 text-sm text-muted">
+                            Insira no campo abaixo o código de verificação de 6 dígitos enviado para seu email.
+                        </p>
+
+                        <form className="mt-8 flex flex-col gap-5" onSubmit={handleSubmit}>
+                            <FormField
+                                label="Código de Verificação"
+                                id="verificationCode"
+                                type="text"
+                                placeholder="Código de verificação"
+                                autoComplete="one-time-code"
+                                required
+                            />
+
+                            <Button type="submit" className="mt-2">
+                                Verificar Código
+                            </Button>
+                        </form>
+                    </>
+                )}
 
                 <div className="mt-8 text-center text-sm text-muted">
                     <Link to="/login" className="py-2 font-medium text-primary underline underline-offset-4 hover:text-text">
-                        Voltar para o login
+                        Voltar ao login
                     </Link>
                 </div>
 
